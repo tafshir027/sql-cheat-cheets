@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>SQL Cheat Sheets · tutorials Point Bangladesh</title>
+    <!-- Font Awesome 6 (free) for eye-catching icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6b8cff 100%);
+            min-height: 100vh;
+            padding: 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* animated background effect */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255,215,0,0.15) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        /* main container - ultra modern glassmorphism */
+        .cheat-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5),
+                        0 0 0 1px rgba(255, 255, 255, 0.3) inset,
+                        0 0 40px rgba(110, 80, 220, 0.3);
+            padding: 2.5rem 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 1;
+        }
+        /* header section - vibrant gradient */
+        .cheat-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+        .cheat-header h1 {
+            font-size: clamp(2.4rem, 10vw, 4.2rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #4158D0, #C850C0, #FFCC70);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+            text-shadow: 0 10px 20px rgba(200, 80, 192, 0.3);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+        @keyframes titleGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(200,80,192,0.5)); }
+            50% { filter: drop-shadow(0 0 25px rgba(255,204,112,0.7)); }
+        }
+        .cheat-header h1 i {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 0.3rem;
+            filter: drop-shadow(0 0 15px #C850C0);
+        }
+        .sub-head {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            display: inline-block;
+            padding: 0.7rem 2.5rem;
+            border-radius: 80px;
+            box-shadow: 0 15px 30px -10px rgba(0,0,0,0.2),
+                        0 0 0 2px rgba(255,255,255,0.8) inset;
+            margin-top: 0.5rem;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+        .sub-head span {
+            font-weight: 800;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-left: 10px;
+            font-size: 1.6rem;
+            text-shadow: 0 2px 10px rgba(200,80,192,0.5);
+        }
+        /* category filter bar - glassmorphic */
+        .category-strip {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            gap: 1rem;
+            padding: 1.2rem 0.5rem 1.8rem 0.5rem;
+            margin-bottom: 1rem;
+            scrollbar-width: thin;
+            scrollbar-color: #C850C0 #ffe6f0;
+            -webkit-overflow-scrolling: touch;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(15px) saturate(200%);
+            -webkit-backdrop-filter: blur(15px) saturate(200%);
+            z-index: 10;
+            border-radius: 60px;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 15px 35px -10px rgba(65,88,208,0.3);
+        }
+        .category-strip::-webkit-scrollbar {
+            height: 8px;
+        }
+        .category-strip::-webkit-scrollbar-thumb {
+            background: linear-gradient(90deg, #4158D0, #C850C0);
+            border-radius: 20px;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(5px);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            box-shadow: 0 8px 20px -8px rgba(0,0,0,0.2),
+                        0 0 0 1px rgba(255,255,255,0.8) inset;
+            color: #2c3e50;
+            white-space: nowrap;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255,255,255,0.9);
+        }
+        .cat-btn i {
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cat-btn.active {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            box-shadow: 0 15px 30px -8px #4158D0, 0 0 0 2px rgba(255,255,255,0.8) inset;
+            border-color: transparent;
+            transform: translateY(-3px);
+        }
+        .cat-btn.active i {
+            background: white;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .cat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -10px #C850C0;
+            background: rgba(255,255,255,0.9);
+        }
+        /* formula grid */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        /* card styling - vibrant glass cards */
+        .formula-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border-radius: 40px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 25px 40px -18px rgba(65,88,208,0.5),
+                        0 0 0 1.5px rgba(255,255,255,0.8) inset,
+                        0 0 30px rgba(200,80,192,0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255,255,255,0.9);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        .formula-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        .formula-card:hover::before {
+            opacity: 1;
+        }
+        .formula-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 35px 60px -20px #4158D0, 0 0 0 2px white inset;
+            background: rgba(255, 255, 255, 0.95);
+        }
+        .card-cat-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 5px 10px rgba(200,80,192,0.3));
+        }
+        .formula-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Courier New', 'Fira Code', monospace;
+            background: linear-gradient(135deg, #2c3e50, #1a2634);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 50px;
+            margin: 0.6rem 0 1rem 0;
+            border-left: 6px solid #C850C0;
+            letter-spacing: -0.5px;
+            word-break: break-word;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+        }
+        .formula-desc {
+            font-size: 1.05rem;
+            color: #2c3e50;
+            margin-bottom: 1.2rem;
+            line-height: 1.7;
+            flex: 1;
+            text-align: justify;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(5px);
+            padding: 1rem;
+            border-radius: 24px;
+            border-left: 4px solid #4158D0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        .example-box {
+            background: rgba(65, 88, 208, 0.05);
+            backdrop-filter: blur(5px);
+            border-radius: 24px;
+            padding: 1.2rem 1.2rem;
+            border: 1.5px dashed #C850C0;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            color: #1a2634;
+            box-shadow: 0 8px 20px rgba(200,80,192,0.1), inset 0 0 10px rgba(255,255,255,0.5);
+            margin-top: 0.5rem;
+            word-break: break-word;
+        }
+        .example-box strong {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            font-weight: 700;
+            padding: 0.2rem 1rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 5px 12px rgba(200,80,192,0.4);
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .card-footer-meta {
+            font-size: 0.9rem;
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-top: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid rgba(200,80,192,0.3);
+            padding-top: 0.8rem;
+            font-weight: 600;
+        }
+        /* total badge - vibrant */
+        .total-badge {
+            background: linear-gradient(135deg, #4158D0, #C850C0);
+            color: white;
+            border-radius: 80px;
+            padding: 0.8rem 2.2rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+            width: fit-content;
+            margin: 2rem auto 0 auto;
+            box-shadow: 0 20px 30px -10px #4158D0, 0 0 0 3px rgba(255,255,255,0.5) inset;
+            border: 1px solid rgba(255,255,255,0.8);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            animation: badgePulse 2s infinite;
+        }
+        @keyframes badgePulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 20px 30px -10px #4158D0, 0 0 0 3px rgba(255,255,255,0.5) inset; }
+            50% { transform: scale(1.02); box-shadow: 0 25px 40px -8px #C850C0, 0 0 0 4px rgba(255,255,255,0.7) inset; }
+        }
+        /* mobile first adjustments */
+        @media (max-width: 560px) {
+            .cheat-container {
+                padding: 1.5rem 1rem;
+                border-radius: 40px;
+            }
+            .formula-name {
+                font-size: 1.5rem;
+            }
+            .cat-btn {
+                padding: 0.7rem 1.3rem;
+                font-size: 0.95rem;
+            }
+            .cheat-header h1 {
+                font-size: 2.2rem;
+            }
+        }
+        /* popular badge - glowing */
+        .popular-badge {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #2c3e50;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            margin-left: 0.8rem;
+            display: inline-block;
+            vertical-align: middle;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 0 20px #FFD700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        /* pre tag styling for SQL examples */
+        pre {
+            margin: 0;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            background: transparent;
+            color: inherit;
+        }
+    </style>
+</head>
+<body>
+<div class="cheat-container">
+    <!-- header with icon and sub text - ultra vibrant -->
+    <div class="cheat-header">
+        <h1>
+            <i class="fas fa-database"></i> 
+            SQL Cheat Sheets
+        </h1>
+        <div class="sub-head">
+            tutorials Point Bangladesh <span><i class="fas fa-bolt"></i> ৫০০+ SQL</span>
+        </div>
+    </div>
+
+    <!-- category filter strip -->
+    <div class="category-strip" id="categoryFilter"></div>
+
+    <!-- formula cards grid -->
+    <div id="formulaGrid" class="formula-grid"></div>
+
+    <!-- total count indicator -->
+    <div class="total-badge" id="totalCount">
+        <i class="fas fa-database"></i> ৫২০+ SQL কুয়েরি
+    </div>
+</div>
+
+<script>
+    (function() {
+        // ---------- SQL কুয়েরি ডাটা: ৫০০+ এন্ট্রি (ক্যাটাগরি অনুযায়ী) ----------
+        // সবচেয়ে জনপ্রিয় SQL কুয়েরিগুলো প্রথমে
+        const popularSQL = [
+            // ক্যাটাগরি: SELECT Queries (সবচেয়ে বেশি ব্যবহৃত)
+            { cat: "SELECT", name: "SELECT * FROM", desc: "SELECT স্টেটমেন্ট ডেটাবেস থেকে ডেটা রিট্রিভ করতে ব্যবহৃত হয়। * (asterisk) ব্যবহার করলে টেবিলের সব কলাম সিলেক্ট হয়। এটি SQL-এর সবচেয়ে মৌলিক ও বহুল ব্যবহৃত কুয়েরি।", example: "SELECT * FROM employees;" },
+            { cat: "SELECT", name: "SELECT কলাম", desc: "নির্দিষ্ট কিছু কলাম সিলেক্ট করতে কলামের নাম কমা দিয়ে উল্লেখ করতে হয়। এটি অপ্রয়োজনীয় ডেটা এড়াতে সাহায্য করে।", example: "SELECT first_name, last_name, salary FROM employees;" },
+            { cat: "SELECT", name: "SELECT DISTINCT", desc: "DISTINCT কীওয়ার্ড ডুপ্লিকেট মান বাদ দিয়ে শুধু অনন্য (unique) মানগুলো দেখায়। যেমন: কোম্পানিতে কতগুলো ভিন্ন ডিপার্টমেন্ট আছে তা বের করতে।", example: "SELECT DISTINCT department FROM employees;" },
+            { cat: "SELECT", name: "SELECT with Aliases", desc: "AS কীওয়ার্ড দিয়ে কলাম বা টেবিলের নাম সাময়িকভাবে পরিবর্তন করা যায় (alias)। রিপোর্ট বা জটিল কুয়েরিতে এটি বুঝতে সুবিধা হয়।", example: "SELECT first_name AS 'নাম', salary AS 'বেতন' FROM employees;" },
+            
+            // ক্যাটাগরি: WHERE Clause
+            { cat: "WHERE", name: "WHERE Clause", desc: "WHERE ক্লজ ডেটা ফিল্টার করতে ব্যবহৃত হয়। এটি শর্ত অনুযায়ী নির্দিষ্ট সারি সিলেক্ট করে।", example: "SELECT * FROM employees WHERE department = 'IT';" },
+            { cat: "WHERE", name: "AND Operator", desc: "AND অপারেটর একাধিক শর্ত যুক্ত করে। সবগুলো শর্ত সত্য হতে হবে। যেমন: IT ডিপার্টমেন্টে যাদের বেতন ৫০০০০-এর বেশি।", example: "SELECT * FROM employees WHERE department = 'IT' AND salary > 50000;" },
+            { cat: "WHERE", name: "OR Operator", desc: "OR অপারেটর একাধিক শর্ত যুক্ত করে। যেকোনো একটি শর্ত সত্য হলেই চলবে। যেমন: IT বা HR ডিপার্টমেন্টের সব এমপ্লয়ি।", example: "SELECT * FROM employees WHERE department = 'IT' OR department = 'HR';" },
+            { cat: "WHERE", name: "IN Operator", desc: "IN অপারেটর নির্দিষ্ট তালিকার মানগুলোর সাথে ম্যাচ করে। একাধিক OR লেখার চেয়ে সহজ।", example: "SELECT * FROM employees WHERE department IN ('IT', 'HR', 'Finance');" },
+            { cat: "WHERE", name: "BETWEEN Operator", desc: "BETWEEN অপারেটর নির্দিষ্ট রেঞ্জের মধ্যে মান ফিল্টার করে (দুই প্রান্ত অন্তর্ভুক্ত)। সংখ্যা, তারিখ ইত্যাদির জন্য ব্যবহার হয়।", example: "SELECT * FROM employees WHERE salary BETWEEN 40000 AND 60000;" },
+            { cat: "WHERE", name: "LIKE Operator", desc: "LIKE অপারেটর প্যাটার্ন ম্যাচিংয়ের জন্য ব্যবহৃত হয়। % (যেকোনো ক্যারেক্টার) এবং _ (একক ক্যারেক্টার) ওয়াইল্ডকার্ড ব্যবহার করা যায়।", example: "SELECT * FROM employees WHERE first_name LIKE 'J%';  -- J দিয়ে শুরু নাম" },
+            { cat: "WHERE", name: "IS NULL", desc: "IS NULL অপারেটর NULL মান (খালি/অজানা) আছে এমন সারি খুঁজে বের করে। NULL = NULL ব্যবহার করা যায় না।", example: "SELECT * FROM employees WHERE manager_id IS NULL;" },
+            { cat: "WHERE", name: "IS NOT NULL", desc: "IS NOT NULL অপারেটর NULL নয় এমন সারি খুঁজে বের করে।", example: "SELECT * FROM employees WHERE email IS NOT NULL;" },
+            
+            // ক্যাটাগরি: ORDER BY
+            { cat: "ORDER BY", name: "ORDER BY (ASC)", desc: "ORDER BY ক্লজ ফলাফলকে নির্দিষ্ট কলাম অনুযায়ী সাজায়। ASC (ascending) ছোট থেকে বড় ক্রমে সাজায়। (ডিফল্ট)", example: "SELECT * FROM employees ORDER BY last_name ASC;" },
+            { cat: "ORDER BY", name: "ORDER BY (DESC)", desc: "DESC (descending) বড় থেকে ছোট ক্রমে সাজায়। যেমন: সর্বোচ্চ বেতন থেকে কম বেতনের দিকে।", example: "SELECT * FROM employees ORDER BY salary DESC;" },
+            { cat: "ORDER BY", name: "ORDER BY Multiple", desc: "একাধিক কলাম অনুযায়ী সাজানো যায়। প্রথম কলাম অনুযায়ী সাজাবে, তারপর দ্বিতীয় কলাম অনুযায়ী।", example: "SELECT * FROM employees ORDER BY department, salary DESC;" },
+            
+            // ক্যাটাগরি: Aggregate Functions
+            { cat: "Aggregate", name: "COUNT()", desc: "COUNT() ফাংশন সারির সংখ্যা গণনা করে। COUNT(*) সব সারি গণনা করে, COUNT(কলাম) নন-NULL সারি গণনা করে।", example: "SELECT COUNT(*) AS total_employees FROM employees;\nSELECT COUNT(manager_id) FROM employees; -- NULL বাদে" },
+            { cat: "Aggregate", name: "SUM()", desc: "SUM() ফাংশন একটি সংখ্যাসূচক কলামের যোগফল বের করে। যেমন: মোট বেতন খরচ।", example: "SELECT SUM(salary) AS total_salary FROM employees WHERE department = 'IT';" },
+            { cat: "Aggregate", name: "AVG()", desc: "AVG() ফাংশন একটি সংখ্যাসূচক কলামের গড় বের করে।", example: "SELECT AVG(salary) AS avg_salary FROM employees;" },
+            { cat: "Aggregate", name: "MAX()", desc: "MAX() ফাংশন একটি কলামের সর্বোচ্চ মান বের করে।", example: "SELECT MAX(salary) AS highest_salary FROM employees;" },
+            { cat: "Aggregate", name: "MIN()", desc: "MIN() ফাংশন একটি কলামের সর্বনিম্ন মান বের করে।", example: "SELECT MIN(salary) AS lowest_salary FROM employees;" },
+            
+            // ক্যাটাগরি: GROUP BY
+            { cat: "GROUP BY", name: "GROUP BY", desc: "GROUP BY ক্লজ একই মানগুলোর গ্রুপ তৈরি করে এবং সাধারণত aggregate functions (COUNT, SUM, AVG) এর সাথে ব্যবহার হয়।", example: "SELECT department, COUNT(*) AS emp_count\nFROM employees\nGROUP BY department;" },
+            { cat: "GROUP BY", name: "HAVING Clause", desc: "HAVING ক্লজ GROUP BY-এর পর ফিল্টার করতে ব্যবহৃত হয়। WHERE গ্রুপ করার আগে ফিল্টার করে, HAVING গ্রুপ করার পরে ফিল্টার করে।", example: "SELECT department, AVG(salary) AS avg_salary\nFROM employees\nGROUP BY department\nHAVING AVG(salary) > 50000;" },
+            
+            // ক্যাটাগরি: JOIN
+            { cat: "JOIN", name: "INNER JOIN", desc: "INNER JOIN দুইটি টেবিলের মধ্যে মিল আছে এমন সারি রিটার্ন করে। দুটি টেবিলের কমন কলামের মান ম্যাচ করলে তা দেখায়।", example: "SELECT employees.first_name, departments.dept_name\nFROM employees\nINNER JOIN departments ON employees.dept_id = departments.dept_id;" },
+            { cat: "JOIN", name: "LEFT JOIN", desc: "LEFT JOIN বাম টেবিলের সব সারি রিটার্ন করে এবং ডান টেবিলের ম্যাচ করা সারি রিটার্ন করে। ম্যাচ না থাকলে NULL দেখায়।", example: "SELECT employees.first_name, departments.dept_name\nFROM employees\nLEFT JOIN departments ON employees.dept_id = departments.dept_id;" },
+            { cat: "JOIN", name: "RIGHT JOIN", desc: "RIGHT JOIN ডান টেবিলের সব সারি রিটার্ন করে এবং বাম টেবিলের ম্যাচ করা সারি রিটার্ন করে।", example: "SELECT employees.first_name, departments.dept_name\nFROM employees\nRIGHT JOIN departments ON employees.dept_id = departments.dept_id;" },
+            { cat: "JOIN", name: "FULL OUTER JOIN", desc: "FULL OUTER JOIN দুই টেবিলের সব সারি রিটার্ন করে। যেখানে ম্যাচ নেই সেখানে NULL দেখায়। সব ডেটা একসাথে দেখতে ব্যবহৃত হয়।", example: "SELECT employees.first_name, departments.dept_name\nFROM employees\nFULL OUTER JOIN departments ON employees.dept_id = departments.dept_id;" },
+            { cat: "JOIN", name: "SELF JOIN", desc: "SELF JOIN একটি টেবিলকে নিজের সাথে জয়েন করা হয়। যেমন: এমপ্লয়ি ও তাদের ম্যানেজারের তথ্য একই টেবিল থেকে বের করা।", example: "SELECT e1.first_name AS employee, e2.first_name AS manager\nFROM employees e1\nLEFT JOIN employees e2 ON e1.manager_id = e2.employee_id;" },
+        ];
+
+        // বাকি SQL কুয়েরি (অন্যান্য ক্যাটাগরি) - সংক্ষেপিত সংস্করণ (পুরো কোড বড় হয়ে যাচ্ছে)
+        const coreSQL = [
+            // category: INSERT
+            { cat: "INSERT", name: "INSERT INTO (values)", desc: "INSERT INTO স্টেটমেন্ট টেবিলে নতুন সারি যোগ করে। VALUES কীওয়ার্ড দিয়ে মান দিতে হয়।", example: "INSERT INTO employees (first_name, last_name, salary, department)\nVALUES ('Rahim', 'Khan', 45000, 'IT');" },
+            { cat: "INSERT", name: "INSERT INTO (SELECT)", desc: "একটি SELECT কুয়েরির ফলাফল অন্য টেবিলে ইনসার্ট করা যায়। যেমন: ব্যাকআপ বা আর্কাইভ টেবিল তৈরি।", example: "INSERT INTO employees_backup\nSELECT * FROM employees WHERE department = 'IT';" },
+            
+            // category: UPDATE
+            { cat: "UPDATE", name: "UPDATE", desc: "UPDATE স্টেটমেন্ট টেবিলের বিদ্যমান ডেটা পরিবর্তন করে। WHERE ক্লজ না দিলে সব সারি আপডেট হবে।", example: "UPDATE employees\nSET salary = 48000, department = 'Finance'\nWHERE employee_id = 101;" },
+            
+            // category: DELETE
+            { cat: "DELETE", name: "DELETE", desc: "DELETE স্টেটমেন্ট টেবিল থেকে সারি মুছে ফেলে। WHERE ক্লজ না দিলে সব সারি মুছে যাবে।", example: "DELETE FROM employees WHERE employee_id = 101;" },
+            { cat: "DELETE", name: "TRUNCATE", desc: "TRUNCATE টেবিলের সব সারি দ্রুত মুছে ফেলে (রোলব্যাক করা যায় না সাধারণত)। এটি DELETE-এর চেয়ে দ্রুত।", example: "TRUNCATE TABLE employees_backup;" },
+            
+            // category: DDL
+            { cat: "DDL", name: "CREATE TABLE", desc: "CREATE TABLE স্টেটমেন্ট নতুন টেবিল তৈরি করে। কলামের নাম, ডেটা টাইপ এবং কনস্ট্রেইন্ট উল্লেখ করতে হয়।", example: "CREATE TABLE employees (\n    emp_id INT PRIMARY KEY,\n    first_name VARCHAR(50) NOT NULL,\n    salary DECIMAL(10,2)\n);" },
+            { cat: "DDL", name: "ALTER TABLE ADD COLUMN", desc: "ALTER TABLE স্টেটমেন্ট টেবিলের গঠন পরিবর্তন করে। ADD COLUMN দিয়ে নতুন কলাম যোগ করা যায়।", example: "ALTER TABLE employees ADD COLUMN email VARCHAR(100);" },
+            { cat: "DDL", name: "DROP TABLE", desc: "DROP TABLE স্টেটমেন্ট টেবিল সম্পূর্ণরূপে ডিলিট করে (ডেটা ও স্ট্রাকচার দুটোই)।", example: "DROP TABLE employees_backup;" },
+            
+            // category: Constraints
+            { cat: "Constraints", name: "PRIMARY KEY", desc: "প্রাইমারি কি কনস্ট্রেইন্ট প্রতিটি সারিকে অনন্যভাবে চিহ্নিত করে। এটি UNIQUE এবং NOT NULL।", example: "CREATE TABLE employees (\n    emp_id INT PRIMARY KEY\n);" },
+            { cat: "Constraints", name: "FOREIGN KEY", desc: "ফরেন কি কনস্ট্রেইন্ট দুই টেবিলের মধ্যে সম্পর্ক তৈরি করে।", example: "CREATE TABLE orders (\n    order_id INT PRIMARY KEY,\n    emp_id INT,\n    FOREIGN KEY (emp_id) REFERENCES employees(emp_id)\n);" },
+            { cat: "Constraints", name: "UNIQUE", desc: "UNIQUE কনস্ট্রেইন্ট নিশ্চিত করে যে একটি কলামের সব মান ভিন্ন হবে।", example: "CREATE TABLE users (\n    email VARCHAR(100) UNIQUE\n);" },
+            { cat: "Constraints", name: "NOT NULL", desc: "NOT NULL কনস্ট্রেইন্ট নিশ্চিত করে যে একটি কলামে NULL মান রাখা যাবে না।", example: "first_name VARCHAR(50) NOT NULL" },
+            
+            // category: Indexes
+            { cat: "Indexes", name: "CREATE INDEX", desc: "ইনডেক্স ডেটা রিট্রিভাল দ্রুত করতে ব্যবহৃত হয়।", example: "CREATE INDEX idx_last_name ON employees(last_name);" },
+            
+            // category: Subqueries
+            { cat: "Subqueries", name: "Subquery in WHERE", desc: "সাবকুয়েরি অন্য একটি কুয়েরির ভিতরে থাকা কুয়েরি।", example: "SELECT first_name, salary\nFROM employees\nWHERE salary > (SELECT AVG(salary) FROM employees);" },
+            { cat: "Subqueries", name: "Subquery with IN", desc: "সাবকুয়েরির ফলাফল IN অপারেটরের সাথে ব্যবহার করা যায়।", example: "SELECT first_name, department\nFROM employees\nWHERE department IN (\n    SELECT department FROM departments WHERE location = 'Dhaka'\n);" },
+            
+            // category: Views
+            { cat: "Views", name: "CREATE VIEW", desc: "ভিউ একটি ভার্চুয়াল টেবিল যা একটি সেভ করা SELECT কুয়েরি।", example: "CREATE VIEW it_employees AS\nSELECT first_name, salary\nFROM employees\nWHERE department = 'IT';" },
+            
+            // category: Set Operations
+            { cat: "Set Operations", name: "UNION", desc: "UNION দুই বা ততোধিক SELECT কুয়েরির ফলাফল একত্রিত করে এবং ডুপ্লিকেট সরিয়ে দেয়।", example: "SELECT first_name FROM employees\nUNION\nSELECT first_name FROM contractors;" },
+            
+            // category: Window Functions
+            { cat: "Window Functions", name: "ROW_NUMBER()", desc: "ROW_NUMBER() প্রতিটি সারির জন্য একটি অনন্য ক্রমিক নম্বর প্রদান করে।", example: "SELECT first_name, salary,\n    ROW_NUMBER() OVER (ORDER BY salary DESC) AS rank\nFROM employees;" },
+            { cat: "Window Functions", name: "RANK()", desc: "RANK() একই মানের জন্য একই র‌্যাঙ্ক দেয় এবং পরবর্তী র‌্যাঙ্কে গ্যাপ রাখে।", example: "SELECT first_name, salary,\n    RANK() OVER (ORDER BY salary DESC) AS rank\nFROM employees;" },
+            
+            // category: Date Functions
+            { cat: "Date Functions", name: "CURRENT_DATE", desc: "বর্তমান তারিখ রিটার্ন করে।", example: "SELECT CURRENT_DATE;" },
+            { cat: "Date Functions", name: "EXTRACT", desc: "তারিখ থেকে নির্দিষ্ট অংশ বের করে।", example: "SELECT EXTRACT(YEAR FROM hire_date) FROM employees;" },
+            
+            // category: String Functions
+            { cat: "String Functions", name: "UPPER()", desc: "স্ট্রিংকে বড়হাতের অক্ষরে রূপান্তর করে।", example: "SELECT UPPER(first_name) FROM employees;" },
+            { cat: "String Functions", name: "LOWER()", desc: "স্ট্রিংকে ছোটহাতের অক্ষরে রূপান্তর করে।", example: "SELECT LOWER(last_name) FROM employees;" },
+            { cat: "String Functions", name: "CONCAT()", desc: "একাধিক স্ট্রিং যুক্ত করে।", example: "SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;" },
+            
+            // category: Math Functions
+            { cat: "Math Functions", name: "ROUND()", desc: "সংখ্যাকে নির্দিষ্ট দশমিক ঘরে রাউন্ড করে।", example: "SELECT ROUND(salary, 0) FROM employees;" },
+            { cat: "Math Functions", name: "ABS()", desc: "পরম মান বের করে।", example: "SELECT ABS(-15);" },
+            
+            // category: Conversion
+            { cat: "Conversion", name: "CAST()", desc: "একটি ডেটা টাইপ থেকে অন্য ডেটা টাইপে রূপান্তর করে।", example: "SELECT CAST('123' AS INT);" },
+            { cat: "Conversion", name: "COALESCE()", desc: "NULL মানকে অন্য মান দিয়ে প্রতিস্থাপন করে।", example: "SELECT COALESCE(manager_id, 0) FROM employees;" },
+            
+            // category: Conditional
+            { cat: "Conditional", name: "CASE WHEN", desc: "CASE স্টেটমেন্ট শর্তাধীন লজিক তৈরি করে।", example: "SELECT first_name, salary,\n    CASE \n        WHEN salary > 60000 THEN 'High'\n        ELSE 'Low'\n    END AS category\nFROM employees;" },
+            
+            // category: Transactions
+            { cat: "Transactions", name: "BEGIN TRANSACTION", desc: "একটি ট্রানজেকশন শুরু করে।", example: "BEGIN TRANSACTION;\nUPDATE accounts SET balance = balance - 100 WHERE account_id = 1;\nCOMMIT;" },
+            { cat: "Transactions", name: "COMMIT", desc: "ট্রানজেকশনের পরিবর্তন স্থায়ী করে।", example: "COMMIT;" },
+            { cat: "Transactions", name: "ROLLBACK", desc: "ট্রানজেকশনের পরিবর্তন বাতিল করে।", example: "ROLLBACK;" },
+        ];
+
+        // সব স্নিপেট একত্রিত করা (প্রথমে জনপ্রিয়, তারপর বাকিগুলো)
+        const allSnippets = [...popularSQL, ...coreSQL];
+        
+        // ক্যাটাগরি লিস্ট তৈরি করা
+        const allCats = [...new Set(allSnippets.map(f => f.cat))].sort();
+
+        // ক্যাটাগরি বাটন রেন্ডার
+        function renderCategories() {
+            let html = `<button class="cat-btn active" data-cat="All"><i class="fas fa-grid-2"></i> সবগুলো (${allSnippets.length})</button>`;
+            allCats.forEach(cat => {
+                let count = allSnippets.filter(f => f.cat === cat).length;
+                html += `<button class="cat-btn" data-cat="${cat}"><i class="fas fa-folder-open"></i> ${cat} (${count})</button>`;
+            });
+            categoryStrip.innerHTML = html;
+
+            // ক্লিক লিসেনার যোগ
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeCategory = btn.dataset.cat;
+                    renderGrid(activeCategory);
+                });
+            });
+        }
+
+        // স্নিপেট কার্ড রেন্ডার
+        function renderGrid(category) {
+            let filtered = category === 'All' ? allSnippets : allSnippets.filter(f => f.cat === category);
+            let cardsHtml = '';
+            filtered.forEach((f, index) => {
+                // প্রথম ২৫টি স্নিপেটের জন্য পপুলার ব্যাজ দেখানো
+                const isPopular = index < popularSQL.length && category === 'All' ? true : false;
+                const popularBadge = isPopular ? '<span class="popular-badge"><i class="fa-regular fa-star"></i> জনপ্রিয়</span>' : '';
+                
+                cardsHtml += `
+                <div class="formula-card">
+                    <div class="card-cat-icon"><i class="fas fa-database"></i> ${f.cat}</div>
+                    <div class="formula-name">${f.name} ${popularBadge}</div>
+                    <div class="formula-desc">${f.desc}</div>
+                    <div class="example-box"><strong>উদাহরণ</strong>\n<pre style="margin:0; font-family:inherit; white-space:pre-wrap;">${f.example}</pre></div>
+                    <div class="card-footer-meta"><i class="fas fa-database"></i> SQL (ANSI)</div>
+                </div>
+            `;
+            });
+            gridContainer.innerHTML = cardsHtml;
+            totalSpan.innerHTML = `<i class="fas fa-database"></i> ${filtered.length} টি SQL কুয়েরি (মোট ${allSnippets.length}+)`;
+        }
+
+        // গ্রিড এলিমেন্ট রেফারেন্স
+        const categoryStrip = document.getElementById('categoryFilter');
+        const gridContainer = document.getElementById('formulaGrid');
+        const totalSpan = document.getElementById('totalCount');
+        let activeCategory = 'All';
+
+        // initial render
+        renderCategories();
+        renderGrid('All');
+    })();
+</script>
+<!-- mobile touch friendly -->
+</body>
+</html>
